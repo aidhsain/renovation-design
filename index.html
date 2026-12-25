@@ -442,10 +442,10 @@ footer .legal{margin-top:36px;padding-top:18px;border-top:1px solid #33373B;font
         </fieldset>
         <div class="field"><label class="l" for="msg">Votre projet</label><textarea id="msg" placeholder="Surface, nombre de pièces, matériaux envisagés…"></textarea></div>
         <p class="err" id="err" hidden></p>
-        <button class="btn primary" type="submit">Envoyer ma demande</button>
+        <button class="btn primary" type="submit">Envoyer sur WhatsApp</button>
         <div class="done" id="done" hidden>
           <strong>Demande prête.</strong>
-          <p class="muted" style="font-size:.9rem">Démo : à la mise en ligne, la demande arrivera directement par e-mail et WhatsApp. Récapitulatif :</p>
+          <p class="muted" style="font-size:.9rem">Envoyez le message dans WhatsApp pour nous transmettre votre demande. Récapitulatif :</p>
           <pre id="recap"></pre>
           <div class="acts"><a class="btn sm primary" id="wa" href="#" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a><button class="btn sm" type="button" id="copyRecap">Copier le récapitulatif</button></div>
         </div>
@@ -520,6 +520,7 @@ footer .legal{margin-top:36px;padding-top:18px;border-top:1px solid #33373B;font
     document.getElementById("recap").textContent=lines;
     document.getElementById("wa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines);
     document.getElementById("done").hidden=false;
+    window.location.href=document.getElementById("wa").href;
   });
   document.getElementById("copyRecap").addEventListener("click",function(){copy(document.getElementById("recap").textContent,this)});
 })();
