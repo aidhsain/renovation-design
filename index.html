@@ -441,6 +441,8 @@ footer .legal{margin-top:36px;padding-top:18px;border-top:1px solid #33373B;font
           </div>
         </fieldset>
         <div class="field"><label class="l" for="msg">Votre projet</label><textarea id="msg" placeholder="Surface, nombre de pièces, matériaux envisagés…"></textarea></div>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <p class="muted" id="privacy" style="font-size:.8rem" hidden>En envoyant, vous acceptez que Rénovation Design enregistre ces informations pour traiter votre demande. Accès, correction ou suppression sur simple appel au +212 661 256 611.</p>
         <p class="err" id="err" hidden></p>
         <button class="btn primary" type="submit">Envoyer sur WhatsApp</button>
         <div class="done" id="done" hidden>
@@ -469,7 +471,9 @@ footer .legal{margin-top:36px;padding-top:18px;border-top:1px solid #33373B;font
 <script>
 (function(){
   const WA_NUMBER="212661256611";
+  const LEADS_URL=""; // adresse /exec du script Google, vide = aucun enregistrement
   const f=document.getElementById("f");
+  if(LEADS_URL)document.getElementById("privacy").hidden=false;
   const proOnly=document.querySelector(".pro-only");
   function setProfil(v){
     document.getElementById(v==="pro"?"p-pro":"p-part").checked=true;
@@ -520,6 +524,10 @@ footer .legal{margin-top:36px;padding-top:18px;border-top:1px solid #33373B;font
     document.getElementById("recap").textContent=lines;
     document.getElementById("wa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines);
     document.getElementById("done").hidden=false;
+    if(LEADS_URL){
+      const data=new URLSearchParams({nom:v("nom"),phone:v("phone"),profil:pro?"Professionnel":"Particulier",societe:pro?v("societe"):"",qte:pro?v("qte"):"",ville:v("ville"),delai:v("delai"),services:svc.join(", "),msg:v("msg"),website:v("website")});
+      fetch(LEADS_URL,{method:"POST",mode:"no-cors",keepalive:true,body:data}).catch(()=>{});
+    }
     window.location.href=document.getElementById("wa").href;
   });
   document.getElementById("copyRecap").addEventListener("click",function(){copy(document.getElementById("recap").textContent,this)});
