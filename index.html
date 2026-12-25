@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon-180.png">
+</head>
+<body style="margin:0">
+<title>Rénovation Design</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Readex+Pro:wght@300..600&display=swap">
+<style>
+/* Mise en page : site vitrine d'après la charte (piste B) — cotes d'architecte comme fil conducteur, blocs francs, peu d'arrondis */
+:root{
+  --carmin:#B3202A; --carmin-vif:#D2353D; --anthracite:#1E2124; --noyer:#6E4B35; --travertin:#E9E5DE;
+  --bg:#FFFFFF; --bg-alt:#F3F1ED; --surface:#FFFFFF; --fg:#1E2124; --muted:#5D6266; --line:#DAD6CF;
+  --accent:#B3202A; --on-accent:#FFFFFF; --dark:#1E2124; --on-dark:#ECEAE6; --on-dark-muted:#A3A7AA;
+  --logo-ink:var(--fg); --logo-leg:var(--accent);
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Readex Pro","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141618; --bg-alt:#1A1D20; --surface:#1F2225; --fg:#ECEAE6; --muted:#A3A7AA; --line:#33373B;
+  --accent:#E0474E; --on-accent:#FFFFFF; --dark:#0E1011; --on-dark:#ECEAE6; --on-dark-muted:#A3A7AA; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#141618; --bg-alt:#1A1D20; --surface:#1F2225; --fg:#ECEAE6; --muted:#A3A7AA; --line:#33373B;
+  --accent:#E0474E; --on-accent:#FFFFFF; --dark:#0E1011; --on-dark:#ECEAE6; --on-dark-muted:#A3A7AA; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.6;font-weight:300}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-stretch:125%;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(1.7rem,3.6vw,2.6rem);font-weight:750;letter-spacing:-.01em}
+h3{font-size:1.1rem;font-weight:700}
+p{margin:0;max-width:62ch}
+strong{font-weight:500}
+a{color:inherit}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+.lab{font-family:var(--f-display);font-stretch:110%;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* Cote d'architecte */
+.cote{display:flex;align-items:center;gap:10px;color:var(--accent);font-family:var(--f-display);font-stretch:110%;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.cote::after{content:"";flex:1;height:1px;background:currentColor;min-width:20px;max-width:220px}
+
+/* Bandeau démo */
+.demo{background:var(--accent);color:var(--on-accent);font-size:.82rem;text-align:center;padding-block:7px}
+
+/* En-tête */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.top .logo{display:block;width:170px;flex:none}
+.top nav{display:flex;gap:24px;font-size:.92rem;align-items:center}
+.top nav a{text-decoration:none;border-bottom:1px solid transparent}
+.top nav a:hover{border-bottom-color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 .92rem var(--f-body);padding:12px 18px;border:1px solid var(--fg);background:transparent;color:var(--fg);text-decoration:none;cursor:pointer;transition:background .15s,color .15s}
+.btn.primary{background:var(--fg);color:var(--bg)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn:not(.primary):hover{border-color:var(--accent);color:var(--accent)}
+.btn.sm{padding:9px 14px;font-size:.85rem}
+
+/* Héros */
+.hero{padding-block:56px 64px}
+.hero-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:stretch}
+.hero h1{font-size:clamp(2.3rem,6vw,4.4rem);font-weight:800;margin-top:22px;letter-spacing:-.015em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{margin-top:20px;font-size:1.12rem;color:var(--muted)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.hero .metiers{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:.9rem}
+.hero .metiers span::before{content:"";display:inline-block;width:10px;height:1px;background:var(--accent);vertical-align:middle;margin-right:8px}
+.hero-visual{position:relative;min-height:380px;background:linear-gradient(160deg,#C9B8A2 0%,#8C6A4F 55%,#4E3526 100%);overflow:hidden}
+.hero-visual::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 54px,rgba(0,0,0,.12) 54px 55px)}
+.hero-visual .door{position:absolute;right:12%;top:14%;bottom:0;width:34%;background:#E9E5DE;box-shadow:-18px 0 40px rgba(0,0,0,.25)}
+.hero-visual .door::after{content:"";position:absolute;left:12%;top:52%;width:16%;height:3px;background:#1E2124}
+.hero-visual .dim{position:absolute;right:12%;top:7%;width:34%;height:1px;background:#fff;opacity:.85}
+.hero-visual .dim::before,.hero-visual .dim::after{content:"";position:absolute;top:-6px;width:1px;height:13px;background:#fff;transform:skewX(-35deg)}
+.hero-visual .dim::before{left:0}.hero-visual .dim::after{right:0}
+.hero-visual .dim span{position:absolute;left:50%;top:-22px;transform:translateX(-50%);color:#fff;font:600 .7rem var(--f-display);letter-spacing:.12em}
+.hero-visual .ph{position:absolute;left:16px;bottom:14px;color:#fff;font-size:.75rem;opacity:.85}
+
+/* Sections */
+section{padding-block:84px}
+section.alt{background:var(--bg-alt)}
+.sec-head{display:grid;gap:14px;margin-bottom:40px}
+.sec-head p{color:var(--muted);font-size:1.05rem}
+
+/* Savoir-faire */
+.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.svc{padding:28px 24px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;gap:10px;align-content:start;background:var(--surface);min-width:0}
+.svc .ic{width:40px;height:40px;color:var(--accent)}
+.svc ul{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:.9rem;color:var(--muted)}
+.svc ul li::before{content:"— ";color:var(--accent)}
+.svc.cta{background:var(--dark);color:var(--on-dark);align-content:center}
+.svc.cta p{color:var(--on-dark-muted)}
+.svc.cta .btn{border-color:var(--on-dark);color:var(--on-dark);justify-self:start;margin-top:8px}
+.svc.cta .btn:hover{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+
+/* Publics */
+.publics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pub{background:var(--surface);border:1px solid var(--line);padding:32px;display:grid;gap:16px;align-content:start;min-width:0}
+.pub blockquote{margin:0;font-family:var(--f-display);font-stretch:110%;font-size:1.2rem;font-weight:500;line-height:1.35;border-left:2px solid var(--accent);padding-left:16px}
+.pub ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.pub li{padding-left:22px;position:relative}
+.pub li::before{content:"";position:absolute;left:0;top:.75em;width:12px;height:1px;background:var(--accent)}
+.pub .btn{justify-self:start}
+
+/* Réalisations */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:400 .88rem var(--f-body);padding:7px 14px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.proj{position:relative;aspect-ratio:4/3;max-width:100%;overflow:hidden;display:flex;align-items:flex-end}
+.proj.big{grid-column:span 2;aspect-ratio:auto}
+.proj .info{position:relative;width:100%;padding:16px;background:linear-gradient(to top,rgba(20,22,24,.78),transparent);color:#fff;display:grid;gap:2px}
+.proj .info b{font-family:var(--f-display);font-stretch:115%;font-weight:700}
+.proj .info span{font-size:.8rem;opacity:.85}
+.proj .tag{position:absolute;top:12px;left:12px;background:#fff;color:#1E2124;font:700 .62rem var(--f-display);letter-spacing:.14em;text-transform:uppercase;padding:4px 8px}
+.g1{background:linear-gradient(160deg,#C9B8A2,#8C6A4F 60%,#4E3526)}
+.g1::before,.g4::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(0,0,0,.12) 46px 47px)}
+.g2{background:linear-gradient(135deg,#ECEAE6,#BFC2C4)}
+.g3{background:linear-gradient(180deg,#3A3F44,#1E2124)}
+.g4{background:linear-gradient(200deg,#B89E80,#6E4B35)}
+.g5{background:radial-gradient(circle at 30% 30%,#D9D4CB,#A79F94)}
+.g6{background:linear-gradient(90deg,#6E4B35 0 70%,#B08D57 70% 72%,#6E4B35 72%)}
+.note{margin-top:16px;font-size:.85rem;color:var(--muted)}
+
+/* Méthode */
+.method{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--fg)}
+.step{padding:22px 20px 0 0;display:grid;gap:8px;align-content:start;min-width:0}
+.step .n{font-family:var(--f-display);font-stretch:125%;font-weight:800;font-size:1.6rem;color:var(--accent);line-height:1}
+.step p{font-size:.94rem;color:var(--muted)}
+
+/* Showroom + devis */
+.contact-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:start}
+.showroom{display:grid;gap:22px}
+.coords{display:grid;border:1px solid var(--line);background:var(--surface)}
+.coords>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);align-items:baseline}
+.coords>div:last-child{border-bottom:0}
+.coords .v{display:flex;flex-wrap:wrap;gap:8px;align-items:center;overflow-wrap:anywhere}
+.ph-val{background:color-mix(in srgb,var(--accent) 12%,transparent);padding:0 4px}
+.copy{font:inherit;font-size:.75rem;background:none;border:1px solid var(--line);color:var(--fg);padding:2px 8px;cursor:pointer}
+.copy:hover{border-color:var(--accent)}
+.map{aspect-ratio:16/9;max-width:100%;background:var(--bg-alt);border:1px solid var(--line);position:relative;overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+
+form{background:var(--surface);border:1px solid var(--line);padding:32px;display:grid;gap:18px;min-width:0}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px;min-width:0}
+legend,label.l{font-family:var(--f-display);font-stretch:110%;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:6px}
+.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--fg)}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{padding:11px 12px;text-align:center;cursor:pointer;font-size:.92rem}
+.seg input:checked+label{background:var(--fg);color:var(--bg)}
+.seg input:focus-visible+label{outline:2px solid var(--accent);outline-offset:-4px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{display:grid;min-width:0}
+input[type=text],input[type=tel],input[type=email],select,textarea{font:inherit;font-weight:300;color:var(--fg);background:var(--bg);border:1px solid var(--line);padding:11px 12px;width:100%;border-radius:0}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label{border:1px solid var(--line);padding:7px 12px;font-size:.88rem;cursor:pointer}
+.chips input:checked+label{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--fg)}
+.chips input:focus-visible+label{outline:2px solid var(--accent)}
+.pro-only[hidden]{display:none!important}
+.err{color:var(--accent);font-size:.85rem}
+.done{border:1px solid var(--accent);padding:20px;display:grid;gap:12px;background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.done pre{margin:0;white-space:pre-wrap;font:inherit;font-size:.88rem;color:var(--muted);max-height:220px;overflow:auto}
+.done .acts{display:flex;flex-wrap:wrap;gap:8px}
+
+footer{background:var(--dark);color:var(--on-dark);padding-block:48px 40px;--logo-ink:var(--on-dark);--logo-leg:var(--carmin-vif)}
+footer .fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
+footer .logo{width:200px}
+footer p,footer li{color:var(--on-dark-muted);font-size:.9rem}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+footer .lab{color:var(--on-dark-muted);margin-bottom:10px;display:block}
+footer .legal{margin-top:36px;padding-top:18px;border-top:1px solid #33373B;font-size:.8rem;color:var(--on-dark-muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}
+  .hero-visual{min-height:260px}
+  .services{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .method{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+  footer .fg{grid-template-columns:1fr 1fr}
+  .top nav a:not(.btn){display:none}
+}
+@media (max-width:560px){
+  .services,.gallery,.publics,.row2{grid-template-columns:minmax(0,1fr)}
+  .proj.big{grid-column:auto;aspect-ratio:4/3}
+  .method{grid-template-columns:minmax(0,1fr)}
+  footer .fg{grid-template-columns:minmax(0,1fr)}
+  .top .logo{width:140px}
+  form,.pub{padding:22px}
+  .coords>div{grid-template-columns:minmax(0,1fr);gap:2px}
+  section{padding-block:60px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="rd" viewBox="0 0 120 120">
+      <path fill-rule="evenodd" fill="var(--logo-ink)" d="M12 12H60A48 48 0 0 1 60 108H12Z M28 28H60A32 32 0 0 1 60 92H28Z"/>
+      <rect x="28" y="54" width="44" height="12" fill="var(--logo-ink)"/>
+      <polygon points="44,66 62,66 88,92 70,92" fill="var(--logo-leg)"/>
+    </symbol>
+    <symbol id="lk-h" viewBox="0 0 520 120">
+      <use href="#rd" x="0" y="0" width="120" height="120"/>
+      <text x="138" y="57" textLength="370" lengthAdjust="spacingAndGlyphs" fill="var(--logo-ink)" style="font-family:Archivo,Arial,sans-serif;font-stretch:125%;font-weight:800;font-size:52px">RENOVATION</text>
+      <rect x="138" y="70" width="370" height="2" fill="var(--logo-leg)"/>
+      <text x="138" y="108" textLength="370" lengthAdjust="spacing" fill="var(--logo-ink)" style="font-family:Archivo,Arial,sans-serif;font-stretch:125%;font-weight:400;font-size:30px">DESIGN</text>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="demo">Version de démonstration · photos, e-mail et horaires provisoires</div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#accueil" aria-label="Rénovation Design, accueil"><svg class="logo" viewBox="0 0 520 120" role="img" aria-label="Rénovation Design"><use href="#lk-h"/></svg></a>
+    <nav aria-label="Navigation principale">
+      <a href="#savoir-faire">Savoir-faire</a>
+      <a href="#realisations">Réalisations</a>
+      <a href="#methode">Méthode</a>
+      <a href="#showroom">Showroom</a>
+      <a class="btn primary sm" href="#devis">Demander un devis</a>
+    </nav>
+  </div>
+</header>
+
+<main id="accueil">
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="cote"><span>Showroom Maârif · Casablanca</span></div>
+      <h1>Aménagement intérieur, <em>du plan à la pose.</em></h1>
+      <p class="lead">Portes, parquets, cuisines, placards et dressings. Nous prenons les mesures, dessinons, fournissons et posons, pour les promoteurs, les architectes et les particuliers.</p>
+      <div class="ctas">
+        <a class="btn primary" href="#devis" data-profil="part">Je suis un particulier</a>
+        <a class="btn" href="#devis" data-profil="pro">Je suis un professionnel</a>
+      </div>
+      <div class="metiers"><span>Portes</span><span>Parquets</span><span>Cuisines</span><span>Placards</span><span>Dressings</span></div>
+    </div>
+    <div class="hero-visual" role="img" aria-label="Illustration : porte en bois posée dans un mur en noyer">
+      <div class="dim"><span>900 MM</span></div>
+      <div class="door"></div>
+      <span class="ph">Photo de réalisation à venir</span>
+    </div>
+  </div>
+</div>
+
+<section class="alt" id="savoir-faire">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="cote"><span>Savoir-faire</span></div>
+      <h2>Cinq métiers, une seule équipe de pose.</h2>
+      <p>Un seul interlocuteur du métré à la réception : moins de coordination pour vous, des finitions qui se raccordent.</p>
+    </div>
+    <div class="services">
+      <div class="svc">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="10" y="4" width="20" height="34"/><line x1="25" y1="21" x2="28" y2="21"/></svg>
+        <h3>Portes</h3>
+        <p class="muted">Portes intérieures, blindées et isoplanes, en série pour les programmes neufs ou à l'unité.</p>
+        <ul><li>Bâti et habillage compris</li><li>Quincaillerie au choix</li></ul>
+      </div>
+      <div class="svc">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h32M4 20h32M4 28h32"/><path d="M14 12v8M26 20v8M10 28v8M22 4v8"/></svg>
+        <h3>Parquets</h3>
+        <p class="muted">Massif, contrecollé ou stratifié, avec ragréage et plinthes assorties.</p>
+        <ul><li>Pose flottante ou collée</li><li>Escaliers et seuils</li></ul>
+      </div>
+      <div class="svc">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="16" width="32" height="20"/><path d="M4 22h32M20 22v14M6 4h28v7H6z"/></svg>
+        <h3>Cuisines</h3>
+        <p class="muted">Conception sur plan, façades et plans de travail, électroménager intégré.</p>
+        <ul><li>Plan 3D avant fabrication</li><li>Pose et raccordements</li></ul>
+      </div>
+      <div class="svc">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="32" height="32"/><path d="M20 4v32M16 18v4M24 18v4"/></svg>
+        <h3>Placards</h3>
+        <p class="muted">Portes coulissantes ou battantes, aménagement intérieur sur mesure.</p>
+        <ul><li>Sous pente et niches</li><li>Miroir, laqué, bois</li></ul>
+      </div>
+      <div class="svc">
+        <svg class="ic" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 4h32v32H4zM4 12h32M14 12v24M26 12v24"/><path d="M17 18h6"/></svg>
+        <h3>Dressings</h3>
+        <p class="muted">Penderies, tiroirs et rangements pensés pour l'usage de chaque pièce.</p>
+        <ul><li>Éclairage intégré</li><li>Ouvert ou fermé</li></ul>
+      </div>
+      <div class="svc cta">
+        <h3>Un projet complet ?</h3>
+        <p>Appartement neuf ou rénovation : nous chiffrons l'ensemble des lots en un seul devis.</p>
+        <a class="btn sm" href="#devis">Décrire mon projet</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="cote"><span>Pour qui</span></div>
+      <h2>Deux façons de travailler avec nous.</h2>
+    </div>
+    <div class="publics">
+      <div class="pub">
+        <span class="lab">Promoteurs et architectes</span>
+        <blockquote>Fourniture et pose en série, livrées dans le planning du lot menuiserie.</blockquote>
+        <ul>
+          <li>Chiffrage sur plans et DPGF</li>
+          <li>Échantillons et fiches techniques pour validation</li>
+          <li>Planning de pose par tranche et par étage</li>
+          <li>Un chef d'équipe dédié sur le chantier</li>
+        </ul>
+        <a class="btn" href="#devis" data-profil="pro">Consulter pour un programme</a>
+      </div>
+      <div class="pub">
+        <span class="lab">Particuliers</span>
+        <blockquote>On prend les mesures chez vous, on dessine ensemble, nos équipes posent.</blockquote>
+        <ul>
+          <li>Visite et métré à domicile</li>
+          <li>Matériaux à voir et toucher au showroom</li>
+          <li>Devis détaillé, ligne par ligne</li>
+          <li>Pose propre, chantier rendu nettoyé</li>
+        </ul>
+        <a class="btn primary" href="#devis" data-profil="part">Prendre rendez-vous</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="realisations">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="cote"><span>Réalisations</span></div>
+      <h2>Chantiers récents.</h2>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrer les réalisations">
+      <button type="button" data-f="tout" aria-pressed="true">Tout</button>
+      <button type="button" data-f="cuisine" aria-pressed="false">Cuisines</button>
+      <button type="button" data-f="porte" aria-pressed="false">Portes</button>
+      <button type="button" data-f="parquet" aria-pressed="false">Parquets</button>
+      <button type="button" data-f="rangement" aria-pressed="false">Placards et dressings</button>
+    </div>
+    <div class="gallery" id="gallery">
+      <div class="proj big g1" data-c="cuisine"><span class="tag">Cuisine</span><div class="info"><b>Cuisine sur mesure</b><span>Photo à venir · lieu et année à compléter</span></div></div>
+      <div class="proj g3" data-c="porte"><span class="tag">Portes</span><div class="info"><b>Programme résidentiel</b><span>Photo à venir</span></div></div>
+      <div class="proj g2" data-c="rangement"><span class="tag">Dressing</span><div class="info"><b>Dressing ouvert</b><span>Photo à venir</span></div></div>
+      <div class="proj g4" data-c="parquet"><span class="tag">Parquet</span><div class="info"><b>Parquet contrecollé</b><span>Photo à venir</span></div></div>
+      <div class="proj g5" data-c="rangement"><span class="tag">Placard</span><div class="info"><b>Placard coulissant</b><span>Photo à venir</span></div></div>
+      <div class="proj g6" data-c="porte"><span class="tag">Portes</span><div class="info"><b>Porte d'entrée</b><span>Photo à venir</span></div></div>
+    </div>
+    <p class="note">Ces six emplacements accueilleront les 10 réalisations à photographier (étape 5 de la charte).</p>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="cote"><span>Méthode</span></div>
+      <h2>Du métré à la réception.</h2>
+    </div>
+    <div class="method">
+      <div class="step"><span class="n">1</span><h3>Visite et métré</h3><p>Nous relevons les cotes sur place ou sur vos plans.</p></div>
+      <div class="step"><span class="n">2</span><h3>Plan et devis</h3><p>Choix des matériaux au showroom, plan et devis détaillé.</p></div>
+      <div class="step"><span class="n">3</span><h3>Fabrication</h3><p>Commande et préparation des éléments aux cotes validées.</p></div>
+      <div class="step"><span class="n">4</span><h3>Pose et réception</h3><p>Pose par nos équipes, réglages, nettoyage et réception avec vous.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="showroom">
+  <div class="wrap contact-grid">
+    <div class="showroom">
+      <div class="sec-head" style="margin-bottom:0">
+        <div class="cote"><span>Showroom</span></div>
+        <h2>Venez voir les matériaux.</h2>
+        <p>Échantillons de portes, parquets et façades de cuisine à comparer sur place.</p>
+      </div>
+      <div class="coords">
+        <div><span class="lab">Adresse</span><span class="v">85, rue El Fourat, Maârif, Casablanca</span></div>
+        <div><span class="lab">Téléphone</span><span class="v"><span class="num" id="tel">+212 661 256 611</span><button class="copy" type="button" data-copy="tel">Copier</button></span></div>
+        <div><span class="lab">Fixe</span><span class="v num">+212 522 993 857</span></div>
+        <div><span class="lab">E-mail</span><span class="v"><span class="ph-val" id="mail">contact@[domaine].ma</span><button class="copy" type="button" data-copy="mail">Copier</button></span></div>
+        <div><span class="lab">Horaires</span><span class="v ph-val">Lun–Sam · 9h–19h</span></div>
+      </div>
+      <div class="map" role="img" aria-label="Plan schématique du quartier Maârif">
+        <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="320" height="180" fill="var(--bg-alt)"/>
+          <g stroke="var(--line)" stroke-width="10" fill="none"><path d="M-10 60L330 40"/><path d="M-10 140L330 120"/><path d="M80 -10L110 190"/><path d="M220 -10L200 190"/></g>
+          <g stroke="var(--line)" stroke-width="4" fill="none"><path d="M-10 100L330 82"/><path d="M150 -10L158 190"/><path d="M40 -10L60 190"/><path d="M270 -10L262 190"/></g>
+          <circle cx="158" cy="86" r="22" fill="var(--accent)" opacity=".12"/>
+          <path d="M158 70a10 10 0 0 1 10 10c0 8-10 18-10 18s-10-10-10-18a10 10 0 0 1 10-10z" fill="var(--accent)"/>
+          <circle cx="158" cy="80" r="3.5" fill="var(--bg)"/>
+          <text x="174" y="76" fill="var(--fg)" style="font:600 9px Archivo,Arial,sans-serif;letter-spacing:.12em">MAÂRIF</text>
+        </svg>
+      </div>
+    </div>
+
+    <div id="devis">
+      <form id="f" novalidate>
+        <div class="sec-head" style="margin-bottom:4px">
+          <div class="cote"><span>Demande de devis</span></div>
+          <h2 style="font-size:clamp(1.4rem,2.6vw,1.9rem)">Décrivez votre projet.</h2>
+          <p class="muted" style="font-size:.95rem">Réponse sous 48 h ouvrées avec une proposition de visite.</p>
+        </div>
+        <fieldset>
+          <legend>Vous êtes</legend>
+          <div class="seg">
+            <input type="radio" name="profil" id="p-part" value="part" checked><label for="p-part">Particulier</label>
+            <input type="radio" name="profil" id="p-pro" value="pro"><label for="p-pro">Professionnel</label>
+          </div>
+        </fieldset>
+        <div class="row2">
+          <div class="field"><label class="l" for="nom">Nom</label><input type="text" id="nom" autocomplete="name" required></div>
+          <div class="field"><label class="l" for="phone">Téléphone / WhatsApp</label><input type="tel" id="phone" autocomplete="tel" required></div>
+        </div>
+        <div class="row2 pro-only" hidden>
+          <div class="field"><label class="l" for="societe">Société</label><input type="text" id="societe" autocomplete="organization"></div>
+          <div class="field"><label class="l" for="qte">Nombre de logements</label><input type="text" id="qte" inputmode="numeric"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label class="l" for="ville">Ville</label><input type="text" id="ville" value="Casablanca"></div>
+          <div class="field"><label class="l" for="delai">Délai souhaité</label>
+            <select id="delai"><option>Dès que possible</option><option>Sous 1 mois</option><option selected>1 à 3 mois</option><option>Plus de 3 mois</option></select></div>
+        </div>
+        <fieldset>
+          <legend>Prestations</legend>
+          <div class="chips">
+            <input type="checkbox" id="s1" value="Portes"><label for="s1">Portes</label>
+            <input type="checkbox" id="s2" value="Parquets"><label for="s2">Parquets</label>
+            <input type="checkbox" id="s3" value="Cuisine"><label for="s3">Cuisine</label>
+            <input type="checkbox" id="s4" value="Placards"><label for="s4">Placards</label>
+            <input type="checkbox" id="s5" value="Dressing"><label for="s5">Dressing</label>
+          </div>
+        </fieldset>
+        <div class="field"><label class="l" for="msg">Votre projet</label><textarea id="msg" placeholder="Surface, nombre de pièces, matériaux envisagés…"></textarea></div>
+        <p class="err" id="err" hidden></p>
+        <button class="btn primary" type="submit">Envoyer ma demande</button>
+        <div class="done" id="done" hidden>
+          <strong>Demande prête.</strong>
+          <p class="muted" style="font-size:.9rem">Démo : à la mise en ligne, la demande arrivera directement par e-mail et WhatsApp. Récapitulatif :</p>
+          <pre id="recap"></pre>
+          <div class="acts"><a class="btn sm primary" id="wa" href="#" target="_blank" rel="noopener">Ouvrir dans WhatsApp</a><button class="btn sm" type="button" id="copyRecap">Copier le récapitulatif</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fg">
+      <div style="display:grid;gap:14px"><svg class="logo" viewBox="0 0 520 120" role="img" aria-label="Rénovation Design"><use href="#lk-h"/></svg><p>Aménagement intérieur, du plan à la pose. Fourniture et pose à Casablanca et environs.</p></div>
+      <div><span class="lab">Savoir-faire</span><ul><li>Portes</li><li>Parquets</li><li>Cuisines</li><li>Placards et dressings</li></ul></div>
+      <div><span class="lab">Showroom</span><ul><li>85, rue El Fourat, Maârif, Casablanca</li><li>+212 661 256 611</li><li>Lun–Sam · 9h–19h</li><li><a href="#devis">Demander un devis</a></li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Rénovation Design</span><span>IF 25251682 · RC 402783 · ICE 002074650000010</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const WA_NUMBER="212661256611";
+  const f=document.getElementById("f");
+  const proOnly=document.querySelector(".pro-only");
+  function setProfil(v){
+    document.getElementById(v==="pro"?"p-pro":"p-part").checked=true;
+    proOnly.hidden=v!=="pro";
+  }
+  document.querySelectorAll('input[name=profil]').forEach(r=>r.addEventListener("change",()=>setProfil(r.value)));
+  document.querySelectorAll("[data-profil]").forEach(a=>a.addEventListener("click",()=>setProfil(a.dataset.profil)));
+
+  // Filtres
+  const btns=document.querySelectorAll(".filters button");
+  btns.forEach(b=>b.addEventListener("click",()=>{
+    btns.forEach(x=>x.setAttribute("aria-pressed",x===b));
+    document.querySelectorAll("#gallery .proj").forEach(p=>{p.hidden=!(b.dataset.f==="tout"||p.dataset.c===b.dataset.f)});
+  }));
+
+  // Copier
+  function copy(text,btn){
+    const ok=()=>{const t=btn.textContent;btn.textContent="Copié";setTimeout(()=>btn.textContent=t,1400)};
+    try{navigator.clipboard.writeText(text).then(ok,()=>sel(text,btn))}catch(e){sel(text,btn)}
+  }
+  function sel(text,btn){const r=document.createRange();const el=btn.previousElementSibling||btn;r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+  document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>copy(document.getElementById(b.dataset.copy).textContent,b)));
+
+  // Formulaire
+  f.addEventListener("submit",e=>{
+    e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim();
+    const err=document.getElementById("err");
+    const missing=[];
+    if(!v("nom"))missing.push("votre nom");
+    if(v("phone").replace(/\D/g,"").length<9)missing.push("un numéro de téléphone valide");
+    if(missing.length){err.textContent="Ajoutez "+missing.join(" et ")+" pour qu'on puisse vous rappeler.";err.hidden=false;return}
+    err.hidden=true;
+    const pro=document.getElementById("p-pro").checked;
+    const svc=[...document.querySelectorAll(".chips input:checked")].map(i=>i.value);
+    const lines=[
+      "Demande de devis · Rénovation Design",
+      "Profil : "+(pro?"Professionnel":"Particulier"),
+      "Nom : "+v("nom"),
+      pro&&v("societe")?"Société : "+v("societe"):"",
+      pro&&v("qte")?"Logements : "+v("qte"):"",
+      "Téléphone : "+v("phone"),
+      "Ville : "+v("ville"),
+      "Délai : "+v("delai"),
+      "Prestations : "+(svc.length?svc.join(", "):"à préciser"),
+      v("msg")?"Projet : "+v("msg"):""
+    ].filter(Boolean).join("\n");
+    document.getElementById("recap").textContent=lines;
+    document.getElementById("wa").href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(lines);
+    document.getElementById("done").hidden=false;
+  });
+  document.getElementById("copyRecap").addEventListener("click",function(){copy(document.getElementById("recap").textContent,this)});
+})();
+</script>
+
+</body>
+</html>
